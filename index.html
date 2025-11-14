@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CatGenda</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- -------------------- HEADER -------------------- -->
+        <header class="header">
+            <h1 class="greeting">Hola, Usuario</h1>
+            <p class="greeting-sub" id="moodText">Vamos paso a paso 🐾</p>
+
+            <!-- Botón de configuración -->
+            <button id="settingsBtn" class="settings-btn">⚙️</button>
+
+            <!-- Mascota -->
+            <img id="catMascot" class="cat-mascot" src="assets/cat_neutral.svg">
+        </header>
+
+        <!-- -------------------- BARRA DE PROGRESO -------------------- -->
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <!-- -------------------- LISTA DE TAREAS -------------------- -->
+        <section class="tasks-section">
+            <div class="tasks-header">
+                <h2>Tareas de hoy</h2>
+                <span id="dateLabel" class="date"></span>
+            </div>
+
+            <div id="tasksList" class="tasks-list"></div>
+
+            <div id="noTasks" class="no-tasks hidden">
+                <p>No hay tareas por ahora</p>
+                <p class="small">¡Disfruta tu día! 🌸</p>
+            </div>
+        </section>
+
+        <!-- -------------------- BOTÓN NUEVA TAREA -------------------- -->
+        <button id="addTaskBtn" class="add-task-btn">+ Nueva tarea</button>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- ------------------------- MODAL ------------------------------ -->
+    <!-- ============================================================= -->
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-box">
+            <h3>Nueva tarea</h3>
+
+            <label>Título</label>
+            <input id="taskTitleInput" type="text" placeholder="Escribe tu tarea" />
+
+            <label>Categoría</label>
+            <select id="taskCategoryInput">
+                <option value="personal">Personal</option>
+                <option value="trabajo">Trabajo</option>
+                <option value="salud">Salud</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button id="cancelTask" class="btn-cancel">Cancelar</button>
+                <button id="saveTask" class="btn-save">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- --------------------- CONFIG PANEL -------------------------- -->
+    <!-- ============================================================= -->
+    <div id="settingsPanel" class="settings-panel hidden">
+
+        <div class="settings-box">
+            <h3>Configuración</h3>
+
+            <label>Estilo de gato</label>
+            <div class="cat-style-select">
+                <button data-style="cream" class="style-btn active">Crema</button>
+            </div>
+
+            <label>Sonidos</label>
+            <div class="switch-row">
+                <span>Habilitar sonidos</span>
+                <input type="checkbox" id="soundToggle" checked>
+            </div>
+
+            <button id="closeSettings" class="close-settings">Cerrar</button>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

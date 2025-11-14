@@ -1,0 +1,340 @@
+/* ------------------------------------------------------- */
+/*                       ESTILOS BASE                      */
+/* ------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #fff8ee;
+    color: #3a2f2f;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+#app {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* ------------------------------------------------------- */
+/*                        HEADER                           */
+/* ------------------------------------------------------- */
+
+.header {
+    text-align: center;
+    padding: 20px 0;
+    position: relative;
+}
+
+.greeting {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.greeting-sub {
+    margin-top: 5px;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+.settings-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: 0.2s;
+}
+
+.settings-btn:hover {
+    opacity: 1;
+}
+
+.cat-mascot {
+    width: 160px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+/* ------------------------------------------------------- */
+/*                  BARRA DE PROGRESO                      */
+/* ------------------------------------------------------- */
+
+.progress-container {
+    width: 100%;
+    height: 12px;
+    background: #f3e4cf;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ffcb77;
+    border-radius: 8px;
+    transition: width 0.4s ease;
+}
+
+/* ------------------------------------------------------- */
+/*                     SECCIÓN TAREAS                      */
+/* ------------------------------------------------------- */
+
+.tasks-section {
+    margin-top: 10px;
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.tasks-header h2 {
+    font-size: 20px;
+}
+
+.date {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.tasks-list {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Tarjeta de tarea */
+.task-card {
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 14px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.task-card.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.task-title {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.task-category {
+    font-size: 12px;
+    color: #8b7c7c;
+    margin-top: 2px;
+}
+
+.check-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: none;
+    background: #ffe9c5;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.check-btn:hover {
+    background: #ffddab;
+}
+
+.no-tasks {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.no-tasks.hidden {
+    display: none;
+}
+
+.small {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* ------------------------------------------------------- */
+/*                  BOTÓN NUEVA TAREA                      */
+/* ------------------------------------------------------- */
+
+.add-task-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    font-size: 17px;
+    background: #ffc46b;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-weight: 600;
+}
+
+.add-task-btn:hover {
+    background: #ffb64a;
+}
+
+/* ------------------------------------------------------- */
+/*                         MODAL                           */
+/* ------------------------------------------------------- */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 360px;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.modal-box h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.modal-box label {
+    display: block;
+    font-size: 14px;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e3d0b3;
+    border-radius: 10px;
+    background: #fffaf3;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.btn-cancel {
+    width: 48%;
+    padding: 12px;
+    background: #ddd1c4;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.btn-save {
+    width: 48%;
+    padding: 12px;
+    background: #ffc46b;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------- */
+/*                  PANEL DE CONFIGURACIÓN                 */
+/* ------------------------------------------------------- */
+
+.settings-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    background: rgba(0,0,0,0.35);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.settings-panel.hidden {
+    display: none;
+}
+
+.settings-box {
+    width: 300px;
+    background: #fff;
+    height: 100%;
+    padding: 22px;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(150px); }
+    to { transform: translateX(0); }
+}
+
+.settings-box h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.style-btn {
+    padding: 10px 18px;
+    border: none;
+    background: #ffedcf;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.style-btn.active {
+    background: #ffc46b;
+}
+
+.switch-row {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.close-settings {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #ffc46b;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
